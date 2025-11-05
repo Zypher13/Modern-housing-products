@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>
+		Modern housing products
+	</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LuxuryTube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #161616;
+      --accent-gold: #c9a832;
+      --text-light: #f6f6f6;
+      --card-bg: #232323;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--primary-dark);
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+    }
+    header {
+      background: linear-gradient(90deg, var(--accent-gold), var(--primary-dark));
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-shadow: 1px 1px 6px #000;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: color .2s;
+      cursor: pointer;
+    }
+    nav a.active, nav a:hover {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+    .search-bar {
+      background: var(--card-bg);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 1rem;
+      margin-left: 2rem;
+    }
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      font-size: 1rem;
+      padding: .5rem;
+      outline: none;
+      width: 180px;
+    }
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .video-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+      overflow: hidden;
+      transition: transform .2s;
+      position: relative;
+    }
+    .video-card:hover {
+      transform: translateY(-7px) scale(1.04);
+      box-shadow: 0 8px 36px var(--accent-gold);
+    }
+    .video-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #222;
+      cursor: pointer;
+      border: none;
+    }
+    .video-info {
+      padding: 1rem;
+    }
+    .video-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--accent-gold);
+      margin-bottom: .6rem;
+    }
+    .video-meta {
+      font-size: .9rem;
+      color: #aaa;
+    }
+    .player-modal {
+      display:none;
+      position: fixed;
+      top:0; left:0; width:100vw; height:100vh;
+      background: rgba(30,30,30, .85);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .player-modal.show {
+      display: flex;
+    }
+    .player-content {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 6px 42px var(--accent-gold);
+      max-width: 800px;
+      width:95vw;
+      text-align:center;
+      position:relative;
+    }
+    .player-content video, .player-content iframe {
+      width: 100%;
+      max-width: 780px;
+      max-height: 440px;
+      border-radius: 12px;
+      background: #222;
+    }
+    .close-btn {
+      position:absolute;
+      top:-12px; right:-12px;
+      background: var(--accent-gold);
+      color: #161616;
+      border-radius: 20px;
+      width: 32px; height:32px;
+      border:none;
+      font-size:1.5rem;
+      cursor:pointer;
+      box-shadow:0 2px 12px #000;
+    }
+    section { display:none; }
+    section.active { display:block; }
+    footer {
+      margin-top: 3rem;
+      background: var(--primary-dark);
+      color: #777;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: .95rem;
+      border-top: 1px solid var(--accent-gold);
+    }
+    /* Pricing Cards Styles */
+    .pricing-cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .price-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.22);
+      padding: 2rem 1.5rem;
+      min-width: 220px;
+      max-width: 300px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: border .2s, box-shadow .2s, transform .2s;
+    }
+    .price-card.featured {
+      border-color: var(--accent-gold);
+      box-shadow: 0 8px 36px var(--accent-gold);
+      transform: scale(1.08);
+    }
+    .price-card h3 {
+      margin-bottom: 1rem;
+      color: var(--accent-gold);
+      letter-spacing: 1px;
+    }
+    .price-card .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--text-light);
+      margin-bottom: .5rem;
+    }
+    .price-card ul {
+      list-style: none;
+      padding: 0;
+      color: #aaa;
+      font-size: 1rem;
+      margin: 1rem 0 2rem 0;
+      text-align: left;
+    }
+    .price-card ul li {
+      margin-bottom: .6rem;
+      position: relative;
+      padding-left: 1.5em;
+    }
+    .price-card ul li:before {
+      content: "✓";
+      color: var(--accent-gold);
+      position: absolute;
+      left: 0;
+    }
+    .pay-options {
+      display: flex;
+      justify-content: center;
+      gap: 0.7em;
+      margin-top: 1.5em;
+    }
+    .pay-options button {
+      background: var(--accent-gold);
+      color: #161616;
+      border: none;
+      border-radius: 22px;
+      padding: .4em 1.3em .4em 0.7em;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px #000;
+      transition: background .13s;
+      display: flex;
+      align-items: center;
+    }
+    .pay-options button img {
+      margin-right: 0.4em;
+      height: 22px;
+    }
+    .pay-options button:hover {
+      background: #ffe391;
+      color: #000;
+    }
+    .plan-methods {
+      display: none;
+      justify-content: center;
+      gap: 0.7em;
+      margin-top: 1em;
+    }
+    .plan-methods button {
+      background: var(--accent-gold);
+      color: #161616;
+      border: none;
+      border-radius: 22px;
+      padding: .4em 1.3em .4em 0.7em;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px #000;
+      transition: background .13s;
+      display: flex;
+      align-items: center;
+    }
+    .plan-methods button img {
+      margin-right: 0.4em;
+      height: 22px;
+    }
+    .plan-methods button:hover {
+      background: #ffe391;
+      color: #000;
+    }
+
+    @media (max-width: 850px) {
+      .pricing-cards { flex-direction: column; align-items: center; }
+      .price-card { margin-bottom: 2rem;}
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 0 1rem; }
+      .gallery { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: flex-start;}
+      .close-btn { font-size:1.1rem; width:24px; height:24px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">LuxuryTube</span>
+    <nav>
+      <a class="active" data-tab="home">Home</a>
+      <a data-tab="gallery">Gallery</a>
+      <a data-tab="about">About</a>
+      <a data-tab="contact">Contact</a>
+      <a data-tab="pricing">Pricing</a>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search videos...">
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="active">
+      <h2>Welcome to LuxuryTube</h2>
+      <p>This is your destination for luxury-inspired, video-focused experiences.<br>
+         Navigate through <strong>Gallery</strong> to discover premium content, or use the <strong>Search</strong> to find your favorites.</p>
+      <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=900&q=80" alt="Luxury background" style="width:100%;max-width:620px;border-radius:16px;box-shadow:0 2px 22px #000;">
+    </section>
+    <section id="gallery">
+      <h2>Featured Videos</h2>
+      <div class="gallery" id="videoGallery">
+        <!-- Video cards are rendered here -->
+      </div>
+    </section>
+    <section id="about">
+      <h2>About LuxuryTube</h2>
+      <p>
+        Inspired by the luxury stylings of Mansory and the digital showcase of YouTube,
+        LuxuryTube is where style meets entertainment. Built for those with refined tastes and a passion for immersive content.
+      </p>
+    </section>
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>For inquiries, partnerships, or feedback, reach out to <a href="mailto:luxurytube@example.com" style="color:var(--accent-gold)">luxurytube@example.com</a></p>
+    </section>
+    <!-- Pricing Tab Section with Choose Button for All Plans -->
+    <section id="pricing">
+      <h2>Our Plans</h2>
+      <div class="pricing-cards">
+        <div class="price-card">
+          <h3>Basic</h3>
+          <p class="price"><span>&dollar;19</span> / month</p>
+          <ul>
+            <li>Access to all standard videos</li>
+            <li>Email support</li>
+            <li>Basic profile</li>
+          </ul>
+          <div class="pay-options">
+            <button onclick="showPlanMethods('basic-methods')">Choose Basic</button>
+          </div>
+          <div id="basic-methods" class="plan-methods">
+            <button onclick="openPayModal('Basic',19,'mastercard')"><img src="https://img.icons8.com/color/32/mastercard-logo.png" alt="Mastercard">Mastercard</button>
+            <button onclick="openPayModal('Basic',19,'paypal')"><img src="https://img.icons8.com/color/32/paypal.png" alt="PayPal">PayPal</button>
+            <button onclick="openPayModal('Basic',19,'crypto')"><img src="https://img.icons8.com/color/32/bitcoin.png" alt="Crypto">Crypto</button>
+          </div>
+        </div>
+        <div class="price-card featured">
+          <h3>Premium</h3>
+          <p class="price"><span>&dollar;49</span> / month</p>
+          <ul>
+            <li>All Basic features</li>
+            <li>Exclusive luxury videos</li>
+            <li>Priority support</li>
+            <li>Custom playlists</li>
+          </ul>
+          <div class="pay-options">
+            <button onclick="showPlanMethods('premium-methods')">Choose Premium</button>
+          </div>
+          <div id="premium-methods" class="plan-methods">
+            <button onclick="openPayModal('Premium',49,'mastercard')"><img src="https://img.icons8.com/color/32/mastercard-logo.png" alt="Mastercard">Mastercard</button>
+            <button onclick="openPayModal('Premium',49,'paypal')"><img src="https://img.icons8.com/color/32/paypal.png" alt="PayPal">PayPal</button>
+            <button onclick="openPayModal('Premium',49,'crypto')"><img src="https://img.icons8.com/color/32/bitcoin.png" alt="Crypto">Crypto</button>
+          </div>
+        </div>
+        <div class="price-card">
+          <h3>Elite</h3>
+          <p class="price"><span>&dollar;119</span> / month</p>
+          <ul>
+            <li>All Premium features</li>
+            <li>Early access to new releases</li>
+            <li>Personal concierge</li>
+            <li>Private live events</li>
+          </ul>
+          <div class="pay-options">
+            <button onclick="showPlanMethods('elite-methods')">Choose Elite</button>
+          </div>
+          <div id="elite-methods" class="plan-methods">
+            <button onclick="openPayModal('Elite',119,'mastercard')"><img src="https://img.icons8.com/color/32/mastercard-logo.png" alt="Mastercard">Mastercard</button>
+            <button onclick="openPayModal('Elite',119,'paypal')"><img src="https://img.icons8.com/color/32/paypal.png" alt="PayPal">PayPal</button>
+            <button onclick="openPayModal('Elite',119,'crypto')"><img src="https://img.icons8.com/color/32/bitcoin.png" alt="Crypto">Crypto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Player Modal -->
+  <div class="player-modal" id="playerModal">
+    <div class="player-content">
+      <button class="close-btn" onclick="closePlayer()">&times;</button>
+      <div id="playerEmbed"></div>
+    </div>
+  </div>
+  <!-- Payment Modal -->
+  <div class="pay-modal" id="payModal" style="display:none;position:fixed;top:0;left:0;z-index:2000;width:100vw;height:100vh;background:rgba(30,30,30,.85);align-items:center;justify-content:center;">
+    <div style="background:var(--card-bg);border-radius:18px;box-shadow:0 6px 42px var(--accent-gold);padding:2rem 2.3rem;max-width:410px;width:96vw; text-align:center; position:relative;">
+      <button onclick="closePayModal()" style="position:absolute;top:-14px;right:-14px;background:var(--accent-gold);color:#161616;border-radius:20px;width:32px;height:32px;border:none;font-size:1.5rem;cursor:pointer;box-shadow:0 2px 12px #000;">&times;</button>
+      <h3 id="payTitle">Payment</h3>
+      <p id="payDesc"></p>
+      <button onclick="closePayModal()" style="background:var(--accent-gold);color:#161616;border:none;border-radius:22px;padding:.7em 2.4em;font-weight:bold;letter-spacing:1px;font-size:1.18rem;box-shadow:0 2px 10px #000;margin-top:1.2em;">Confirm &rarr;</button>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 LuxuryTube. Crafted for style and entertainment.
+  </footer>
+  <script>
+    // Dummy video data (embed YouTube OR hosted videos)
+    const videos = [
+      {
+        title: "Exotic Car Reveal",
+        meta: "2.5M views · 1 week ago",
+        thumb: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        type: "youtube",
+        src: "https://www.youtube.com/embed/1rYXl-0-536"
+      },
+      {
+        title: "Luxury Lifestyle Tour",
+        meta: "693K views · 3 days ago",
+        thumb: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+        type: "youtube",
+        src: "https://www.youtube.com/embed/gjFuTqg4C80"
+      },
+      {
+        title: "Modern Mansion Build",
+        meta: "418K views · 2 days ago",
+        thumb: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80",
+        type: "video",
+        src: "https://www.w3schools.com/html/mov_bbb.mp4"
+      }
+    ];
+
+    // Nav functionality
+    document.querySelectorAll('nav a[data-tab]').forEach(link => {
+      link.onclick = function(){
+        document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(this.getAttribute('data-tab')).classList.add('active');
+        // Render gallery when switching to 'gallery'
+        if (this.getAttribute('data-tab') === 'gallery') {
+          renderGallery(document.getElementById('searchInput').value);
+        }
+      }
+    });
+
+    // Render video gallery cards
+    function renderGallery(filterText="") {
+      const gallery = document.getElementById('videoGallery');
+      let cards = "";
+      videos.filter(v =>
+        v.title.toLowerCase().includes(filterText.toLowerCase())
+      ).forEach((v, idx) => {
+        cards += `
+          <div class="video-card" onclick="openPlayer(${idx})">
+            <img class="video-thumb" src="${v.thumb}" alt="${v.title}">
+            <div class="video-info">
+              <div class="video-title">${v.title}</div>
+              <div class="video-meta">${v.meta}</div>
+            </div>
+          </div>
+        `;
+      });
+      gallery.innerHTML = cards || "<p>No videos found.</p>";
+    }
+    renderGallery();
+
+    // Search bar: filter videos
+    document.getElementById('searchInput').addEventListener('input', function() {
+      if(document.querySelector('nav .active').getAttribute('data-tab') === 'gallery'){
+        renderGallery(this.value);
+      }
+    });
+
+    // Open player modal
+    window.openPlayer = function(index){
+      const v = videos[index];
+      const player = document.getElementById('playerEmbed');
+      if(v.type === "youtube"){
+        player.innerHTML = `<iframe src="${v.src}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else {
+        player.innerHTML = `<video src="${v.src}" controls autoplay></video>`;
+      }
+      document.getElementById('playerModal').classList.add('show');
+    }
+    window.closePlayer = function(){
+      document.getElementById('playerEmbed').innerHTML = '';
+      document.getElementById('playerModal').classList.remove('show');
+    }
+
+    // Gallery tab auto-renders on switch
+    document.querySelector('nav a[data-tab="gallery"]').addEventListener('click', ()=>renderGallery(document.getElementById('searchInput').value));
+
+    // Payment Modal Demo
+    window.openPayModal = function(plan, price, method){
+      document.getElementById('payTitle').innerText = `${method.charAt(0).toUpperCase()+method.slice(1)} Payment`;
+      let icons = {
+        mastercard: "💳",
+        paypal: "🅿️",
+        crypto: "₿"
+      };
+      let msg = `You are about to buy <b>${plan}</b> for <b>$${price}/month</b> using <b>${method.charAt(0).toUpperCase()+method.slice(1)}</b> ${icons[method]}.<br><br>This is a demo confirmation. To integrate live payments, connect to your payment provider.`;
+      document.getElementById('payDesc').innerHTML = msg;
+      document.getElementById('payModal').style.display = "flex";
+    }
+    window.closePayModal = function(){
+      document.getElementById('payModal').style.display = "none";
+    }
+
+    // Show/Reveal payment methods for a plan (only one at a time)
+    window.showPlanMethods = function(id){
+      // Hide all currently showing method panels
+      document.querySelectorAll('.plan-methods').forEach(div => div.style.display = "none");
+      document.getElementById(id).style.display = "flex";
+      document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+</body>
+</html>
